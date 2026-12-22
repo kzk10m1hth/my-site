@@ -142,11 +142,11 @@ var n0=new Date(),t0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
 var up=S.events.map(function(o){var d=new Date(o.d+'T00:00:00');return {o:o,d:d,n:Math.round((d-t0)/864e5)};}).filter(function(r){return r.n>=0;});
 if(!up.length){nx.appendChild(h('span','','次の予定は調整中です'));}
 else{var f=up[0];
-nx.appendChild(h('div','big',pad(f.d.getMonth()+1)+'.'+pad(f.d.getDate())));
+nx.appendChild(h('div','big',(f.d.getMonth()+1)+'.'+f.d.getDate()));
 nx.appendChild(h('div','chip',f.n===0?'今日':'あと'+f.n+'日'));
 nx.appendChild(h('b','',W[f.d.getDay()]+'曜日'));
 nx.appendChild(h('span','',[f.o.time,f.o.p].filter(Boolean).join(' / ')));}
-up.forEach(function(r){var c=h('div','card'),n=h('div','n',pad(r.d.getMonth()+1)+'.'+pad(r.d.getDate()));
+up.forEach(function(r){var c=h('div','card'),n=h('div','n',(r.d.getMonth()+1)+'.'+r.d.getDate());
 n.appendChild(h('em','',W[r.d.getDay()]));c.appendChild(n);
 var x=[r.o.time,r.o.p].filter(Boolean).join(' / ');if(x)c.appendChild(h('span','',x));
 if(edit){c.appendChild(btn('変更',function(){evId=r.o.id;$('pd').value=r.o.d;$('ptime').value=r.o.time||'';$('pp').value=r.o.p||'';$('pgo').textContent='変更を保存';$('padd').scrollIntoView({block:'center'});}));
