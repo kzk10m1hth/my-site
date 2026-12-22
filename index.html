@@ -119,7 +119,7 @@ h2{font-size:17pt;margin:0 0 2mm;padding-left:8px}
 </div>
 <p class="note" id="msg"></p>
 <div id="recs"></div>
-<div id="tools" hidden><input type="password" id="pw" placeholder="編集パスワード" autocomplete="current-password"><button id="exp">保存する</button></div>
+<div id="tools" hidden><input type="password" id="pw" placeholder="編集パスワード" autocomplete="current-password"><button id="exp">保存する</button><p class="note" id="msg2"></p></div>
 </section>
 <div id="lb" class=""><button aria-label="閉じる">×</button><img alt=""><button id="lbdel" class="lbd" hidden>この写真を削除</button></div>
 <footer>フットサル同好会<a href="#edit">編集</a></footer>
@@ -131,7 +131,7 @@ try{pw=localStorage.getItem('fpw')||'';}catch(e){}
 function $(i){return document.getElementById(i);}
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function pad(n){return String(n).padStart(2,'0');}
-function say(t){$('msg').textContent=t||'';}
+function say(t){$('msg').textContent=t||'';$('msg2').textContent=t||'';}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
 function btn(label,fn,two){var b=h('button','del',label),a=false;b.onclick=function(){if(two&&!a){a=true;b.textContent='もう一度押すと削除';return;}fn();};return b;}
 function openLb(u,r,i){var l=$('lb');l.querySelector('img').src=u;lbR=r;lbI=i;var d=$('lbdel');d.hidden=!edit;d.textContent='この写真を削除';l.className='on';}
@@ -142,11 +142,11 @@ var n0=new Date(),t0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
 var up=S.events.map(function(o){var d=new Date(o.d+'T00:00:00');return {o:o,d:d,n:Math.round((d-t0)/864e5)};}).filter(function(r){return r.n>=0;});
 if(!up.length){nx.appendChild(h('span','','次の予定は調整中です'));}
 else{var f=up[0];
-nx.appendChild(h('div','big',(f.d.getMonth()+1)+'.'+pad(f.d.getDate())));
+nx.appendChild(h('div','big',pad(f.d.getMonth()+1)+'.'+pad(f.d.getDate())));
 nx.appendChild(h('div','chip',f.n===0?'今日':'あと'+f.n+'日'));
 nx.appendChild(h('b','',W[f.d.getDay()]+'曜日'));
 nx.appendChild(h('span','',[f.o.time,f.o.p].filter(Boolean).join(' / ')));}
-up.forEach(function(r){var c=h('div','card'),n=h('div','n',(r.d.getMonth()+1)+'.'+pad(r.d.getDate()));
+up.forEach(function(r){var c=h('div','card'),n=h('div','n',pad(r.d.getMonth()+1)+'.'+pad(r.d.getDate()));
 n.appendChild(h('em','',W[r.d.getDay()]));c.appendChild(n);
 var x=[r.o.time,r.o.p].filter(Boolean).join(' / ');if(x)c.appendChild(h('span','',x));
 if(edit){c.appendChild(btn('変更',function(){evId=r.o.id;$('pd').value=r.o.d;$('ptime').value=r.o.time||'';$('pp').value=r.o.p||'';$('pgo').textContent='変更を保存';$('padd').scrollIntoView({block:'center'});}));
